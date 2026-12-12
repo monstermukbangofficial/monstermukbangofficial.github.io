@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monster Mukbang: Cloud Ladder ASMR</title>
+  <meta name="description" content="Feed 16 adorable fluffy monsters in relaxing ASMR mukbang rooms! Collect 24 dishes, unlock rare monsters, and climb the Cloud Ladder." />
+  <style>
+    :root {
+      --bg1: #1a1033;
+      --bg2: #351a6b;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.18);
+      --accent: #ffbf2e;
+      --pink: #ff66b2;
+      --text: #f9f6ff;
+      --muted: #cabde8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #51259c 0%, var(--bg2) 42%, var(--bg1) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 64px; }
+    header { text-align: center; margin-bottom: 44px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 191, 46, 0.16);
+      border: 1px solid rgba(255, 191, 46, 0.55);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, #ffd56b 50%, #ff85c8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .sub { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 28px; border-radius: 999px; font-weight: 800;
+      text-decoration: none; font-size: 1rem; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #27d66b, #14a84e);
+      color: #fff; box-shadow: 0 10px 26px rgba(20, 168, 78, 0.35);
+    }
+    .btn-secondary {
+      background: var(--card); color: #fff; border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+    footer {
+      margin-top: 56px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: #ffd56b; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Relaxing ASMR Mukbang Game</div>
+      <h1>Monster Mukbang:<br />Cloud Ladder ASMR</h1>
+      <p class="sub">
+        Feed 16 adorable fluffy monsters in cozy themed rooms, enjoy crisp ASMR crunch &amp; harp sounds,
+        collect 24 gourmet dishes, and unlock Mythic &amp; Divine companions!
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#stores">Available on Android &amp; iOS</a>
+        <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+      </div>
+    </header>
+
+    <section class="grid" id="stores">
+      <div class="card">
+        <h3>16 Unique Fluffy Monsters</h3>
+        <p>From Pinky and Blue to Ice, Devil, Magic, and Crystal — each monster has its own themed room, favorite dish, and live 2.5D reactions.</p>
+      </div>
+      <div class="card">
+        <h3>24 Tasty ASMR Dishes</h3>
+        <p>Crispy fries, spicy chili soup, icy sundaes, donuts, and royal cake with authentic crunch, slurp, sizzle, and soothing harp chimes.</p>
+      </div>
+      <div class="card">
+        <h3>Daily Quests &amp; Rewards</h3>
+        <p>Spin the Fortune Wheel, complete daily mukbang challenges, level up your monster squad, and chase long-term achievements.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 Monster Mukbang: Cloud Ladder ASMR. All rights reserved.</div>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="./app-ads.txt">app-ads.txt</a> &nbsp;&middot;&nbsp;
+        <a href="mailto:monstermukbang.official@gmail.com">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
