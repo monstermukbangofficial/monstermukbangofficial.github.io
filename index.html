@@ -3,600 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KoraPlay — Independent Mobile Game Studio</title>
-  <meta name="description" content="KoraPlay is an independent mobile game studio crafting cozy, tactile 2.5D casual and ASMR games for Android and iOS." />
-  <meta name="theme-color" content="#0f0c1d" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Monster Mukbang ASMR</title>
+  <meta name="description" content="Feed 16 adorable fluffy monsters in relaxing ASMR mukbang rooms! Collect 24 dishes, unlock rare monsters, and climb the Cloud Ladder." />
   <style>
     :root {
-      --bg: #0d0a1a;
-      --bg-elev: #16112b;
-      --card: rgba(27, 21, 52, 0.78);
-      --card-border: rgba(167, 139, 250, 0.22);
-      --text: #f8f7ff;
-      --muted: #b5aed4;
-      --gold: #ffcb47;
-      --coral: #ff6b8b;
-      --mint: #38e29d;
-      --violet: #8b5cf6;
-      --radius: 24px;
-      --maxw: 1120px;
+      --bg1: #1a1033;
+      --bg2: #351a6b;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.18);
+      --accent: #ffbf2e;
+      --pink: #ff66b2;
+      --text: #f9f6ff;
+      --muted: #cabde8;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; color-scheme: dark; }
-
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background:
-        radial-gradient(900px 540px at 12% -10%, rgba(139, 92, 246, 0.28), transparent 60%),
-        radial-gradient(760px 480px at 90% 8%, rgba(255, 107, 139, 0.18), transparent 60%),
-        radial-gradient(640px 440px at 50% 95%, rgba(255, 203, 71, 0.10), transparent 60%),
-        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #51259c 0%, var(--bg2) 42%, var(--bg1) 100%);
       color: var(--text);
-      line-height: 1.6;
       min-height: 100vh;
-      overflow-x: hidden;
+      line-height: 1.6;
     }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(13, 10, 26, 0.78);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 74px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: 1.38rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--gold), var(--coral) 55%, var(--violet));
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 24px rgba(255, 107, 139, 0.32);
-    }
-
-    .brand span.accent { color: var(--gold); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-cta {
-      padding: 10px 18px;
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 64px; }
+    header { text-align: center; margin-bottom: 44px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 191, 46, 0.16);
+      border: 1px solid rgba(255, 191, 46, 0.55);
+      color: var(--accent);
+      padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text) !important;
-      transition: transform 0.18s ease, background 0.18s ease;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
-
-    .nav-cta:hover {
-      background: rgba(255, 255, 255, 0.15);
-      transform: translateY(-1px);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 86px 0 64px;
-      text-align: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(167, 139, 250, 0.38);
-      color: #e2d8ff;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 12px var(--mint);
-    }
-
     h1 {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(2.35rem, 6vw, 4.1rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 0 auto 20px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(100deg, var(--gold) 0%, var(--coral) 52%, #c4b5fd 100%);
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, #ffd56b 50%, #ff85c8 100%);
       -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
     }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 34px;
-      font-size: 1.12rem;
-      color: var(--muted);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
+    .sub { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: 16px;
-      font-weight: 700;
-      font-size: 1rem;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 28px; border-radius: 999px; font-weight: 800;
+      text-decoration: none; font-size: 1rem; transition: transform 0.15s ease;
     }
-
+    .btn:hover { transform: translateY(-2px); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--gold), #ff9f43);
-      color: #1c1028;
-      box-shadow: 0 12px 30px rgba(255, 185, 65, 0.30);
+      background: linear-gradient(135deg, #27d66b, #14a84e);
+      color: #fff; box-shadow: 0 10px 26px rgba(20, 168, 78, 0.35);
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(255, 185, 65, 0.42);
-    }
-
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: var(--text);
+      background: var(--card); color: #fff; border: 1px solid var(--border);
     }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.13);
-      transform: translateY(-2px);
-    }
-
-    /* Section headings */
-    section { padding: 48px 0; }
-
-    .sec-head {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .sec-kicker {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .sec-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(1.7rem, 3.6vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    /* Featured game card */
-    .game-showcase {
+    .grid {
       display: grid;
-      grid-template-columns: 1.05fr 1.25fr;
-      gap: 32px;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 30px;
-      padding: 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 32px;
     }
-
-    .game-art {
-      position: relative;
-      border-radius: 22px;
-      min-height: 290px;
-      padding: 28px;
-      background:
-        radial-gradient(circle at 28% 24%, rgba(255, 203, 71, 0.36), transparent 52%),
-        radial-gradient(circle at 80% 75%, rgba(255, 107, 139, 0.40), transparent 56%),
-        linear-gradient(145deg, #271a57 0%, #43237a 55%, #1d1542 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .game-status {
-      align-self: flex-start;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 226, 157, 0.18);
-      border: 1px solid rgba(56, 226, 157, 0.45);
-      color: #9ff7d1;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .game-art-center {
-      text-align: center;
-      padding: 18px 0;
-    }
-
-    .game-art-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 2rem;
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .game-art-sub {
-      margin-top: 8px;
-      color: #fde68a;
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .game-art-stats {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .mini-chip {
-      padding: 6px 12px;
-      border-radius: 12px;
-      background: rgba(13, 10, 26, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #eee9ff;
-    }
-
-    .game-info h3 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.9rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .game-info p {
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .feature-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 16px;
-      margin-bottom: 26px;
-    }
-
-    .feature-list li {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 0.94rem;
-      color: #ece8ff;
-    }
-
-    .check-dot {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      border-radius: 7px;
-      background: rgba(56, 226, 157, 0.16);
-      border: 1px solid rgba(56, 226, 157, 0.5);
-      display: grid;
-      place-items: center;
-      color: var(--mint);
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-
-    /* Pillars grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
     .card {
       background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
     }
-
-    .icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      background: rgba(139, 92, 246, 0.18);
-      border: 1px solid rgba(167, 139, 250, 0.36);
-      color: var(--gold);
-    }
-
-    .card h3 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.24rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Contact banner */
-    .contact-card {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(255, 107, 139, 0.14));
-      border: 1px solid rgba(167, 139, 250, 0.34);
-      border-radius: 30px;
-      padding: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .contact-card h2 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .contact-card p { color: var(--muted); max-width: 560px; }
-
-    /* Footer */
+    .card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
     footer {
-      margin-top: 32px;
-      padding: 30px 0 42px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-      font-size: 0.9rem;
+      margin-top: 56px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 0.9rem;
     }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-links a:hover { color: var(--text); }
-
-    @media (max-width: 860px) {
-      .game-showcase { grid-template-columns: 1fr; padding: 22px; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .feature-list { grid-template-columns: 1fr; }
-      .nav-links .hide-sm { display: none; }
-      .hero { padding: 62px 0 40px; }
-    }
+    footer a { color: #ffd56b; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand" aria-label="KoraPlay Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M6 4.5v15l13-7.5-13-7.5z" fill="#180e29"/>
-          </svg>
-        </span>
-        <span>Kora<span class="accent">Play</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#games" class="hide-sm">Games</a>
-        <a href="#studio" class="hide-sm">About</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <div class="wrap">
+    <header>
+      <div class="badge">Relaxing ASMR Mukbang Game</div>
+      <h1>Monster Mukbang:<br />ASMR</h1>
+      <p class="sub">
+        Feed 16 adorable fluffy monsters in cozy themed rooms, enjoy crisp ASMR crunch &amp; harp sounds,
+        collect 24 gourmet dishes, and unlock Mythic &amp; Divine companions!
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#stores">Available on Android &amp; iOS</a>
+        <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+      </div>
+    </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="pill">
-          <span class="pill-dot"></span>
-          Independent Mobile Game Studio
-        </div>
-        <h1>
-          Cozy, playful mobile worlds <span class="gradient-text">crafted to delight</span>
-        </h1>
-        <p>
-          <strong>KoraPlay</strong> builds tactile 2.5D casual and ASMR mobile games with expressive characters, crisp audio, and smooth performance across Android devices.
-        </p>
-        <div class="hero-actions">
-          <a href="#games" class="btn btn-primary">Explore Our Games</a>
-          <a href="mailto:koraplaygames@gmail.com" class="btn btn-secondary">koraplaygames@gmail.com</a>
-        </div>
+    <section class="grid" id="stores">
+      <div class="card">
+        <h3>16 Unique Fluffy Monsters</h3>
+        <p>From Pinky and Blue to Ice, Devil, Magic, and Crystal — each monster has its own themed room, favorite dish, and live 2.5D reactions.</p>
+      </div>
+      <div class="card">
+        <h3>24 Tasty ASMR Dishes</h3>
+        <p>Crispy fries, spicy chili soup, icy sundaes, donuts, and royal cake with authentic crunch, slurp, sizzle, and soothing harp chimes.</p>
+      </div>
+      <div class="card">
+        <h3>Daily Quests &amp; Rewards</h3>
+        <p>Spin the Fortune Wheel, complete daily mukbang challenges, level up your monster squad, and chase long-term achievements.</p>
       </div>
     </section>
 
-    <section id="games">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-kicker">Featured Release</span>
-          <h2 class="sec-title">Our Games</h2>
-        </div>
-
-        <article class="game-showcase">
-          <div class="game-art">
-            <span class="game-status">Android • Coming to Google Play</span>
-            <div class="game-art-center">
-              <div class="game-art-title">Monster Mukbang</div>
-              <div class="game-art-sub">2.5D ASMR Edition</div>
-            </div>
-            <div class="game-art-stats">
-              <span class="mini-chip">16 Animated Monsters</span>
-              <span class="mini-chip">24 Tasty Treats</span>
-              <span class="mini-chip">5 Languages</span>
-            </div>
-          </div>
-
-          <div class="game-info">
-            <h3>Monster Mukbang ASMR</h3>
-            <p>
-              Feed adorable plush 2.5D monsters with crunchy, sweet, spicy, and icy treats! Unlock rare monsters, explore cozy animated rooms, and unwind with satisfying ASMR sound effects.
-            </p>
-            <ul class="feature-list">
-              <li><span class="check-dot">✓</span>16 collectible plush monsters</li>
-              <li><span class="check-dot">✓</span>Real ASMR crunch &amp; chew audio</li>
-              <li><span class="check-dot">✓</span>Custom animated rooms &amp; FX</li>
-              <li><span class="check-dot">✓</span>EN, RU, ES, FR &amp; ZH localized</li>
-            </ul>
-            <div class="hero-actions" style="justify-content: flex-start;">
-              <a href="privacy.html" class="btn btn-secondary">Privacy Policy</a>
-              <a href="mailto:koraplaygames@gmail.com?subject=Monster%20Mukbang%20ASMR%20Support" class="btn btn-primary">Player Support</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="studio">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-kicker">About KoraPlay</span>
-          <h2 class="sec-title">How We Build Games</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-              </svg>
-            </div>
-            <h3>Handcrafted 2.5D Craft</h3>
-            <p>Soft, expressive characters with bone-rigged animations and custom themed rooms designed to feel warm and alive.</p>
-          </div>
-
-          <div class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 18V5l12-2v13"/>
-                <circle cx="6" cy="18" r="3"/>
-                <circle cx="18" cy="16" r="3"/>
-              </svg>
-            </div>
-            <h3>Relaxing ASMR Feel</h3>
-            <p>Layered sound design, gentle haptics, and responsive touch physics engineered for cozy everyday play sessions.</p>
-          </div>
-
-          <div class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-            </div>
-            <h3>Built for Players Worldwide</h3>
-            <p>Multi-language support, transparent privacy practices, and optimized builds for phones and tablets of every screen size.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-card">
-          <div>
-            <h2>Get in touch with KoraPlay</h2>
-            <p>Questions about our games, player support, press, or partnership inquiries? Drop us a message anytime.</p>
-          </div>
-          <a href="mailto:koraplaygames@gmail.com" class="btn btn-primary">koraplaygames@gmail.com</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>© 2026 <strong>KoraPlay</strong>. Independent Mobile Game Studio.</div>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="app-ads.txt">app-ads.txt</a>
+    <footer>
+      <div>&copy; 2026 Monster Mukbang ASMR. All rights reserved.</div>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp;
+        <a href="./app-ads.txt">app-ads.txt</a> &nbsp;&middot;&nbsp;
         <a href="mailto:koraplaygames@gmail.com">Support</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>
